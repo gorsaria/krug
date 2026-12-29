@@ -1,5 +1,5 @@
 /* Страница открывается и без сети: сначала сеть, при сбое копия. Запросы к GitHub не трогаем. */
-const C='krug-1';
+const C='krug-2';
 self.addEventListener('install',e=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(clients.claim()));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;

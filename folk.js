@@ -14,7 +14,7 @@ const PLATES=[
 const NEED=i=>60+i*36,CELLS=48;
 const BLOBS=(()=>{const r=rng(5021),o=[];for(let y=0;y<8;y++)for(let x=0;x<6;x++){let p='';const cx=(x+.5)*100+(r()-.5)*24,cy=(y+.5)*112+(r()-.5)*24;for(let k=0;k<11;k++){const a=k/11*6.283,q=72+r()*30;p+=(k?'L':'M')+(cx+Math.cos(a)*q).toFixed(0)+' '+(cy+Math.sin(a)*q).toFixed(0)}o.push([r(),p+'Z'])}return o.sort((a,b)=>a[0]-b[0]).map(b=>b[1])})();
 /* лист раскрашивается по кускам */
-function plate(id,n,fresh){const full=n>=CELLS;return`<div class="pl8"><img src="b/${id}.jpg" alt="" class="${full?'':'gr'}">${full?'':`<svg viewBox="0 0 600 896" preserveAspectRatio="none" aria-hidden="true"><defs><mask id="mk"><g fill="#fff">${BLOBS.slice(0,n).map((p,i)=>`<path d="${p}" ${i===n-1&&fresh?'class="fr1"':''}/>`).join('')}</g></mask></defs><image href="b/${id}.jpg" width="600" height="896" preserveAspectRatio="none" mask="url(#mk)"/></svg>`}</div>`}
+function plate(id,n,fresh){const full=n>=CELLS;return`<div class="pl8"><img src="${id}.jpg" alt="" class="${full?'':'gr'}">${full?'':`<svg viewBox="0 0 600 896" preserveAspectRatio="none" aria-hidden="true"><defs><mask id="mk"><g fill="#fff">${BLOBS.slice(0,n).map((p,i)=>`<path d="${p}" ${i===n-1&&fresh?'class="fr1"':''}/>`).join('')}</g></mask></defs><image href="${id}.jpg" width="600" height="896" preserveAspectRatio="none" mask="url(#mk)"/></svg>`}</div>`}
 /* у каждого дня недели своя заставка */
 const DAYB=['d0.jpg','d1.jpg','d2.png','d3.jpg','d4.jpg','d5.jpg','d6.jpg'];
 /* ---------- находки; g:'m' бумага и холст, 'z' вещи ---------- */
@@ -48,7 +48,7 @@ ar('birch','m','Береза в Барбизоне','фотография, 1860�
 ar('babylon','m','Падение Вавилона','Жан Дюве, около 1555','Дюве был ювелиром и резал гравюры так же: чтобы не осталось пустого места.'),
 ar('alexander','z','Голова Александра','мрамор, 300–200 годы до н. э.','Затылок потерян, взгляд на месте.')];
 const FB=Object.fromEntries(FIND.map(f=>[f.id,f]));
-const pic=f=>`<img src="art/${f.id}.jpg" alt="" loading="lazy">`;
+const pic=f=>`<img src="${f.id}.jpg" alt="" loading="lazy">`;
 /* ---------- эпитеты: [номер, эпитет, сколько нужно, показатель, за что, загадка для скрытых] ---------- */
 const NAMES=[
 ['n1','Автор',1,'done','До этого был замысел. Теперь есть первая строка, и под ней твое имя.'],
