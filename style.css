@@ -111,3 +111,5 @@ a{color:var(--ink);text-decoration-color:var(--rust);text-decoration-thickness:2
 /* сон */
 .slp{display:grid;gap:10px}.slp b{font-weight:600}.bign{font:800 40px/1 var(--disp);text-transform:uppercase;min-height:1em}.now7,.nite{display:grid;gap:10px;border:2px solid var(--ink);background:var(--card);padding:16px}.now7 p{font-size:19px}.nite{gap:8px}
 .nrow{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;min-height:48px;border-bottom:1.5px solid var(--ink)}.nrow b{font-weight:600}.nrow span:last-child{text-decoration:underline;text-decoration-color:var(--rust);text-decoration-thickness:2px;text-underline-offset:4px}
+/* состояние синхронизации */
+.syn{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;color:var(--dim);margin:-10px 0 -16px}.syn.off{border:2px solid var(--rust);background:var(--card);color:var(--ink);padding:12px 14px;margin:0;font-size:16px}.syn b{font-weight:600}
